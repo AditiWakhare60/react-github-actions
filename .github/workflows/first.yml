@@ -2,10 +2,10 @@ name: "First Workflow"
 on: 
  push:
  pull_request:
-  branches:
-    - main
-    - dev
-    - qa
+ # branches:
+ #   - main
+ #   - dev
+ #  - qa
 jobs:
   first_job:
     runs-on: ubuntu-latest
@@ -31,3 +31,10 @@ jobs:
 
       - name: create react build
         run: npm run build
+
+      - name: create artifacts
+        uses: actions/upload-artifiacts@v3
+        with:
+          name: react-build
+          path: dist/
+          retention-days: 7
